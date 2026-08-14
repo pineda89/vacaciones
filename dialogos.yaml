@@ -18,16 +18,19 @@ encounters:
 
   - style: ponytail_dark
     question: "¿y el push de venta como está?"
-    answer: "esta bien, gracias"
+    answer: "esta bien, gracias, y tu que tal?"
 
-  - npc: "Diseño"
-    style: loose_blonde
+  - style: loose_blonde
     question: "deberias subir la feature mañana a las 7 antes de irte"
     answer: "tranquila, mejor te lo subo a las 5, que tiene rima"
 
   - style: hoodie
     question: "¿Te escribo si se cae producción?"
     answer: "claro, un burofax"
+
+  - style: loose_blonde
+    question: "tenemos que mover la infraestructura a huawei, lo usa trackinggate y julipier que son los mejores"
+    answer: "y lo de los FTPs?"
 
   - style: bun
     question: "tenemos que hablar de 17 proyectos antes de irte, los pide dirección"
