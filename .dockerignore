@@ -1,0 +1,8 @@
+.git
+.gitignore
+.idea
+README.md
+run.sh
+Dockerfile
+.dockerignore
+docker-compose.yml

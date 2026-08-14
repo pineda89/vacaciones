@@ -1,0 +1,237 @@
+:root {
+  --ink: #1c1a2e;
+  --paper: #fdf3d8;
+  --accent: #f7d34a;
+  --accent-soft: #ffb347;
+  --backdrop: #10101f;
+  --mono: ui-monospace, "SF Mono", "Cascadia Mono", "Roboto Mono", Menlo, Consolas, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(0.75rem, 3vw, 2.5rem);
+  background:
+    radial-gradient(circle at 50% 0%, #1e2a4a 0%, var(--backdrop) 60%),
+    var(--backdrop);
+  color: var(--paper);
+  font-family: var(--mono);
+}
+
+.page {
+  width: min(1100px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.75rem, 2vw, 1.5rem);
+}
+
+.page__head {
+  text-align: center;
+}
+
+.page__title {
+  margin: 0;
+  font-size: clamp(1.4rem, 5.2vw, 3rem);
+  letter-spacing: 0.12em;
+  line-height: 1.1;
+  color: var(--accent);
+  text-shadow: 0.09em 0.09em 0 #b4451f, 0.18em 0.18em 0 rgba(0, 0, 0, 0.45);
+}
+
+.page__subtitle {
+  margin: 0.6em 0 0;
+  font-size: clamp(0.7rem, 2.1vw, 1rem);
+  letter-spacing: 0.08em;
+  color: #9fb2d8;
+}
+
+/* --- Stage: the canvas plus the DOM overlay that carries the text ---------- */
+
+.stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 4px solid var(--ink);
+  border-radius: 2px;
+  overflow: hidden;
+  background: #4fbdf0;
+  box-shadow: 0 0 0 4px #2b2b45, 0 18px 40px rgba(0, 0, 0, 0.55);
+}
+
+#scene {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  font-size: 16px; /* replaced at runtime so the text scales with the canvas */
+  line-height: 1.35;
+}
+
+/* --- Speech bubbles -------------------------------------------------------- */
+
+.bubble {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  max-width: 42%;
+  min-width: 7em;
+  padding: 0.5em 0.7em;
+  background: var(--paper);
+  color: var(--ink);
+  border: 0.19em solid var(--ink);
+  box-shadow: 0.25em 0.25em 0 rgba(28, 26, 46, 0.35);
+  text-align: center;
+}
+
+.bubble::before,
+.bubble::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-left: 0.42em solid transparent;
+  border-right: 0.42em solid transparent;
+}
+
+.bubble::before {
+  bottom: -0.62em;
+  margin-left: -0.42em;
+  border-top: 0.62em solid var(--ink);
+}
+
+.bubble::after {
+  bottom: -0.34em;
+  margin-left: -0.42em;
+  border-top: 0.62em solid var(--paper);
+}
+
+.bubble__name {
+  display: block;
+  font-size: 0.72em;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #a4432c;
+  margin-bottom: 0.25em;
+}
+
+.bubble__text {
+  display: block;
+  min-height: 1.35em;
+  /* Only the text honours "\n" from the YAML. On the bubble itself this would
+     also turn the newlines between the source elements into blank lines. */
+  white-space: pre-line;
+}
+
+.bubble--hero {
+  background: #e8f4ff;
+}
+
+.bubble--hero::after {
+  border-top-color: #e8f4ff;
+}
+
+.bubble--hero .bubble__name {
+  color: #2f5fd0;
+}
+
+/* --- Sign and finale ------------------------------------------------------- */
+
+.sign-label {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-size: 0.78em;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #5c3210;
+  text-shadow: 0 0.06em 0 rgba(255, 235, 190, 0.7);
+  white-space: nowrap;
+}
+
+.finale {
+  position: absolute;
+  left: 50%;
+  top: 28%; /* clear of the sign board so the sign stays readable */
+  transform: translate(-50%, -50%);
+  max-width: 76%;
+  padding: 0.9em 1.1em;
+  background: var(--paper);
+  color: var(--ink);
+  border: 0.22em solid var(--ink);
+  box-shadow: 0.3em 0.3em 0 rgba(28, 26, 46, 0.4);
+  text-align: center;
+  font-size: 1.1em;
+  white-space: pre-line;
+  min-height: 2.7em;
+}
+
+/* --- Chrome ---------------------------------------------------------------- */
+
+.error {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  text-align: center;
+  background: #1b1430;
+  color: #ffb4a2;
+  font-size: clamp(0.75rem, 2vw, 1rem);
+  line-height: 1.6;
+}
+
+.page__foot {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9em;
+  text-align: center;
+  font-size: clamp(0.65rem, 1.8vw, 0.85rem);
+  letter-spacing: 0.06em;
+  color: #7e8db0;
+}
+
+.page__repo {
+  display: inline-flex;
+  color: inherit;
+  transition: color 0.15s ease, transform 0.15s ease;
+}
+
+.page__repo svg {
+  width: 1.7em;
+  height: 1.7em;
+  fill: currentColor;
+  display: block;
+}
+
+.page__repo:hover,
+.page__repo:focus-visible {
+  color: var(--accent);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 520px) {
+  .bubble {
+    max-width: 54%;
+  }
+}

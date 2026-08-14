@@ -1,0 +1,41 @@
+# -----------------------------------------------------------------------------
+# Estilos disponibles para los NPC:
+#   tie, hoodie, bun, cap, bald, plain,
+#   ponytail_blonde, ponytail_dark, loose_blonde
+# -----------------------------------------------------------------------------
+
+title: "VACACIONES"
+subtitle: "Fuera de cobertura. Fuera de Teams. Fuera."
+
+hero:
+  text_speed: 45      # caracteres por segundo
+  bubble_hold: 1.3    # segundos que aguanta el bocadillo ya escrito
+
+encounters:
+  - style: ponytail_blonde
+    question: "¿subirás la feature antes de irte, no?"
+    answer: "claro, me quedo hasta las 8 para que puedas activar el provedor en noviembre"
+
+  - style: ponytail_dark
+    question: "¿y el push de venta como está?"
+    answer: "esta bien, gracias"
+
+  - npc: "Diseño"
+    style: loose_blonde
+    question: "deberias subir la feature mañana a las 7 antes de irte"
+    answer: "tranquila, mejor te lo subo a las 5, que tiene rima"
+
+  - style: hoodie
+    question: "¿Te escribo si se cae producción?"
+    answer: "claro, un burofax"
+
+  - style: bun
+    question: "tenemos que hablar de 17 proyectos antes de irte, los pide dirección"
+    answer: ". . ."
+
+ending:
+  sign: "VACACIONES"
+  message: "Vuelvo el 1 de septiembre.\nSi es urgente, respira hondo y espera al 1 de septiembre."
+  hold: 7
+
+footer: "con amor <3"

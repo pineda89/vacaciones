@@ -1,0 +1,12 @@
+services:
+  vacaciones:
+    build: .
+    image: vacaciones:latest
+    container_name: vacaciones
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    volumes:
+      # Edit the copy straight on the Raspberry Pi: change the file, refresh
+      # the browser, no rebuild needed.
+      - ./dialogos.yaml:/usr/share/nginx/html/dialogos.yaml:ro
