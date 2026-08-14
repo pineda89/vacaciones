@@ -16,6 +16,10 @@ encounters:
     question: "¿subirás la feature antes de irte, no?"
     answer: "claro, me quedo hasta las 8 para que puedas activar el provedor en noviembre"
 
+  - style: bald
+    question: "tenemos que funarnos la configuración vía yaml de los proveedores terceros con alistrios y que sea todo igual en plontet y ubre, de esta forma en la feature ITK-18213 como comentamos en la reunión del 17 de mayo de 2025 donde crunchirock dijo que entregaba la integración de hotelbebes [...]"
+    answer: "RESUME C****N"
+
   - style: ponytail_dark
     question: "¿y el push de venta como está?"
     answer: "esta bien, gracias, y tu que tal?"
